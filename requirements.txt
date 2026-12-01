@@ -1,0 +1,6 @@
+google-api-python-client==2.149.0
+pandas==2.2.3
+openpyxl==3.1.5
+instaloader==4.16
+pytrends==4.9.2
+python-dotenv==1.0.1

@@ -1,0 +1,19 @@
+# Ambientes virtuais
+.venv/
+venv/
+__pycache__/
+
+# Segredos
+.env
+*.session
+session-*
+cookies/
+
+# Dados (edital: não versionar datasets brutos/processados nem gravações)
+data/
+
+# Documentos assinados / pessoais
+doc/
+
+# Hadoop
+docker-hadoop/

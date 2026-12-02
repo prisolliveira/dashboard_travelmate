@@ -17,3 +17,5 @@ doc/
 
 # Hadoop
 docker-hadoop/
+
+.streamlit/secrets.toml

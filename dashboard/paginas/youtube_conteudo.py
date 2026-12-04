@@ -134,14 +134,3 @@ with aba3:
         "Células em branco são combinações sem vídeos (ou com menos do que o mínimo do filtro). "
         "Veja também o mapa de quantidade de vídeos para saber o quanto confiar em cada cor."
     )
-
-with st.expander("Como ler estes números"):
-    st.markdown(
-        "- Cada resultado é a **média dos vídeos** de uma combinação de tema e formato; "
-        "combinações com poucos vídeos oscilam muito.\n"
-        "- **Views por dia** é uma média ao longo do tempo no ar, então vídeos recentes e antigos "
-        "não são comparados de forma totalmente justa.\n"
-        "- O **engajamento** vem da taxa calculada para cada vídeo na coleta dos dados.\n"
-        "- São vídeos públicos do mercado, usados como **referência**. Nenhum canal é identificado.\n"
-        "- Os resultados mostram **correlação**: um formato ir bem não prova que ele causa o resultado."
-    )

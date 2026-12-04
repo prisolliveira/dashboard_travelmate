@@ -207,16 +207,6 @@ with aba2:
             f"mas **{mais_curtida.lower()}** concentra mais curtidas."
         )
 
-    with st.expander("Como estes comentários foram classificados"):
-        st.markdown(
-            "- A classificação usa **palavras-chave**, e o comentário vai para a "
-            "**primeira categoria** que combinar.\n"
-            "- Palavras amplas (como “anos”, “falar” ou “valor”) podem aparecer em outros "
-            "sentidos e inflar algumas categorias.\n"
-            "- Por isso, os números mostram uma **tendência**, e não uma contagem exata."
-        )
-
-
 # Consulta 3: mitos e leads desqualificados
 c3 = consulta_3.sort_values("total_geral", ascending=False).copy()
 ordem_c3 = c3["tema_pesquisa"].tolist()

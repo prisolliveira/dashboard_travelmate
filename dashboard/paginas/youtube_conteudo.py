@@ -49,29 +49,6 @@ df = consulta_10.copy()
 df["tema_pesquisa"] = df["tema_pesquisa"].map(lambda t: NOMES_TEMAS.get(t, t))
 df = df.dropna(subset=["media_views_por_dia", "media_engajamento_pct"])
 
-st.markdown("#### Quão confiável é cada combinação?")
-maximo = int(df["qtd_videos"].max())
-if maximo > 1:
-    minimo = st.slider(
-        "Mostrar só combinações de tema e formato com pelo menos esta quantidade de vídeos",
-        min_value=1, max_value=maximo, value=min(3, maximo),
-    )
-else:
-    minimo = 1
-
-total_combinacoes = len(df)
-df = df[df["qtd_videos"] >= minimo].copy()
-
-if df.empty:
-    st.warning("Nenhuma combinação tem vídeos suficientes. Reduza o mínimo no filtro acima.")
-    st.stop()
-
-ocultas = total_combinacoes - len(df)
-st.caption(
-    f"Base: {numero_br(int(df['qtd_videos'].sum()))} vídeos em {len(df)} combinações de tema e formato. "
-    + (f"{ocultas} combinações ficaram de fora por terem menos de {minimo} vídeos. " if ocultas else "")
-    + "Médias de poucos vídeos são instáveis: um único vídeo muito popular pode distorcer o resultado."
-)
 
 ordem_temas = (
     df.groupby("tema_pesquisa")["qtd_videos"].sum().sort_values(ascending=False).index.tolist()
@@ -85,51 +62,32 @@ aba1, aba2, aba3 = st.tabs(["Alcance × engajamento", "Por tema e formato", "Map
 with aba1:
     st.subheader("Que conteúdo atrai audiência e interação?")
     st.caption(
-        "Cada bolha é uma combinação de tema e formato. O tamanho mostra quantos vídeos "
-        "a sustentam: bolhas pequenas são pouco confiáveis. As linhas pontilhadas marcam a média geral."
+        "Ranking das combinações de tema e formato. O número de vídeos aparece ao lado de cada nome: "
+        "quanto menos vídeos, menos confiável é a barra."
     )
-    escala_log = st.checkbox(
-        "Escala logarítmica no eixo horizontal (útil quando poucos valores muito altos distorcem o gráfico)"
-    )
+    metrica_rank = st.radio("Ordenar por", list(METRICAS), horizontal=True, key="metrica_ranking")
+    coluna_rank, fmt_rank = METRICAS[metrica_rank]
 
-    dispersao = px.scatter(
-        df, x="media_views_por_dia", y="media_engajamento_pct",
-        color="formato", size="qtd_videos", size_max=40,
-        hover_name="tema_pesquisa", hover_data={"qtd_videos": True},
-        log_x=escala_log,
-        labels={
-            "media_views_por_dia": "Views por dia (média)",
-            "media_engajamento_pct": "Engajamento médio (%)",
-            "formato": "Formato",
-            "qtd_videos": "Vídeos",
-        },
-    )
-    dispersao.add_vline(x=media_views_geral, line_dash="dot", annotation_text="média geral")
-    dispersao.add_hline(y=media_eng_geral, line_dash="dot", annotation_text="média geral")
-    st.plotly_chart(ajustar(dispersao, altura=480))
+    ranking = df.copy()
+    ranking["combinacao"] = [
+        f"{t} · {f} ({int(n)} vídeo{'s' if n != 1 else ''})"
+        for t, f, n in zip(ranking["tema_pesquisa"], ranking["formato"], ranking["qtd_videos"])
+    ]
+    ranking = ranking.sort_values(coluna_rank, ascending=False).head(10)
 
-    # Resumo por formato (médias ponderadas pela quantidade de vídeos)
-    linhas = []
-    for formato, grupo in df.groupby("formato"):
-        linhas.append({
-            "Formato": formato,
-            "Vídeos": int(grupo["qtd_videos"].sum()),
-            "Views por dia (média)": round(media_ponderada(grupo, "media_views_por_dia"), 1),
-            "Engajamento médio (%)": round(media_ponderada(grupo, "media_engajamento_pct"), 2),
-        })
-    resumo = pd.DataFrame(linhas).sort_values("Vídeos", ascending=False)
-    st.markdown("**Resumo por formato**")
-    st.dataframe(resumo, hide_index=True)
-
-    melhor_alcance = df.loc[df["media_views_por_dia"].idxmax()]
-    melhor_eng = df.loc[df["media_engajamento_pct"].idxmax()]
-    st.markdown(
-        f"**Leitura:** a combinação com mais views por dia é **{melhor_alcance['tema_pesquisa']}** em "
-        f"formato **{melhor_alcance['formato']}** ({numero_br(melhor_alcance['media_views_por_dia'], 1)} "
-        f"views por dia, {int(melhor_alcance['qtd_videos'])} vídeos). "
-        f"A de maior engajamento é **{melhor_eng['tema_pesquisa']}** em formato **{melhor_eng['formato']}** "
-        f"({numero_br(melhor_eng['media_engajamento_pct'], 2)}%, {int(melhor_eng['qtd_videos'])} vídeos)."
+    grafico_rank = px.bar(
+        ranking, x=coluna_rank, y="combinacao", color="formato", orientation="h",
+        text=coluna_rank,
+        labels={coluna_rank: metrica_rank, "combinacao": "", "formato": "Formato"},
     )
+    grafico_rank.update_traces(
+        texttemplate="%{text:," + fmt_rank + "}", textposition="outside", cliponaxis=False
+    )
+    grafico_rank.update_yaxes(
+        categoryorder="array", categoryarray=ranking["combinacao"].tolist()[::-1], title=None
+    )
+    grafico_rank.update_xaxes(title=None)
+    st.plotly_chart(ajustar(grafico_rank, altura=max(300, 60 + 42 * len(ranking))))
 
 # Barras agrupadas: tema × formato
 with aba2:
@@ -175,15 +133,4 @@ with aba3:
     st.caption(
         "Células em branco são combinações sem vídeos (ou com menos do que o mínimo do filtro). "
         "Veja também o mapa de quantidade de vídeos para saber o quanto confiar em cada cor."
-    )
-
-with st.expander("Como ler estes números"):
-    st.markdown(
-        "- Cada resultado é a **média dos vídeos** de uma combinação de tema e formato; "
-        "combinações com poucos vídeos oscilam muito.\n"
-        "- **Views por dia** é uma média ao longo do tempo no ar, então vídeos recentes e antigos "
-        "não são comparados de forma totalmente justa.\n"
-        "- O **engajamento** vem da taxa calculada para cada vídeo na coleta dos dados.\n"
-        "- São vídeos públicos do mercado, usados como **referência**. Nenhum canal é identificado.\n"
-        "- Os resultados mostram **correlação**: um formato ir bem não prova que ele causa o resultado."
     )

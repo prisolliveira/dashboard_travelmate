@@ -5,7 +5,7 @@ st.set_page_config(page_title="TravelMate Analytics", layout="wide")
 
 st.markdown("""
 <style>
-    .block-container { padding-top: 2rem; }
+    .block-container { padding-top: 3.5rem; }
     div[data-testid="stMetric"] {
         background-color: #F8FAFC;
         border: 1px solid #E2E8F0;
@@ -28,7 +28,8 @@ with col_titulo:
 with col_logo:
     caminho_logo = "dashboard/logo_travelmate.png"
     if os.path.exists(caminho_logo):
-        st.image(caminho_logo, width=160)
+        st.markdown("<div style=\"margin-top: 12px;\"></div>", unsafe_allow_html=True)
+        st.image(caminho_logo, width=220)
 
 pg = st.navigation(
     [

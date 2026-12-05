@@ -6,6 +6,8 @@ st.set_page_config(page_title="TravelMate Analytics", layout="wide")
 st.markdown("""
 <style>
     .block-container { padding-top: 3.5rem; }
+
+    /* Cards de Métricas */
     div[data-testid="stMetric"] {
         background-color: #F8FAFC;
         border: 1px solid #E2E8F0;
@@ -19,6 +21,32 @@ st.markdown("""
         font-weight: 600;
         color: #475569;
     }
+
+    /* Menu de Navegação Superior Moderno (Pills TravelMate) */
+    header[data-testid="stHeader"] {
+        background: rgba(14, 17, 23, 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(45, 125, 99, 0.35);
+    }
+    a[data-testid="stTopNavLink"] {
+        border-radius: 999px !important;
+        padding: 6px 16px !important;
+        margin: 0 4px !important;
+        font-weight: 500 !important;
+        border: 1px solid transparent !important;
+        transition: all 0.2s ease-in-out !important;
+    }
+    a[data-testid="stTopNavLink"]:hover {
+        background-color: rgba(45, 125, 99, 0.20) !important;
+        border-color: rgba(45, 125, 99, 0.6) !important;
+        transform: translateY(-1px);
+    }
+    a[data-testid="stTopNavLink"][aria-current="page"] {
+        background-color: #2D7D63 !important;
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+        box-shadow: 0 2px 8px rgba(45, 125, 99, 0.45) !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -28,16 +56,16 @@ with col_titulo:
 with col_logo:
     caminho_logo = "dashboard/logo_travelmate.png"
     if os.path.exists(caminho_logo):
-        st.markdown("<div style=\"margin-top: 12px;\"></div>", unsafe_allow_html=True)
+        st.markdown('<div style="margin-top: 12px;"></div>', unsafe_allow_html=True)
         st.image(caminho_logo, width=220)
 
 pg = st.navigation(
     [
-        st.Page("paginas/visao_geral.py", title="Visão Geral", default=True),
-        st.Page("paginas/youtube_audiencia.py", title="YouTube: Audiência"),
-        st.Page("paginas/youtube_conteudo.py", title="YouTube: Conteúdo"),
-        st.Page("paginas/instagram.py", title="Instagram"),
-        st.Page("paginas/trends.py", title="Google Trends"),
+        st.Page("paginas/visao_geral.py", title="Visão Geral", icon=":material/dashboard:", default=True),
+        st.Page("paginas/youtube_audiencia.py", title="YouTube: Audiência", icon=":material/forum:"),
+        st.Page("paginas/youtube_conteudo.py", title="YouTube: Conteúdo", icon=":material/smart_display:"),
+        st.Page("paginas/instagram.py", title="Instagram", icon=":material/photo_camera:"),
+        st.Page("paginas/trends.py", title="Google Trends", icon=":material/trending_up:"),
     ],
     position="top",
 )

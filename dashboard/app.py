@@ -7,19 +7,37 @@ st.markdown("""
 <style>
     .block-container { padding-top: 3.5rem; }
 
-    /* Cards de Métricas */
+    /* Cards de Métricas com Alto Contraste */
     div[data-testid="stMetric"] {
         background-color: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-left: 5px solid #2D7D63;
+        border: 1px solid #CBD5E1;
+        border-left: 6px solid #2D7D63;
         border-radius: 10px;
-        padding: 16px 20px;
-        min-height: 135px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        padding: 18px 22px;
+        min-height: 145px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.18);
     }
-    div[data-testid="stMetric"] label {
-        font-weight: 600;
-        color: #475569;
+    /* Título superior do card */
+    div[data-testid="stMetric"] label,
+    div[data-testid="stMetricLabel"] p {
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        color: #1E293B !important;
+    }
+    /* Valor principal do card (escuro para leitura nítida) */
+    div[data-testid="stMetricValue"],
+    div[data-testid="stMetricValue"] > div {
+        font-size: 2.25rem !important;
+        font-weight: 800 !important;
+        color: #0F172A !important;
+    }
+    /* Legendas explicativas abaixo dos cards */
+    div[data-testid="stCaptionContainer"],
+    div[data-testid="stCaptionContainer"] p {
+        font-size: 0.95rem !important;
+        font-weight: 500 !important;
+        color: #E2E8F0 !important;
+        line-height: 1.4 !important;
     }
 
     /* Menu de Navegação Superior Moderno (Pills TravelMate) */

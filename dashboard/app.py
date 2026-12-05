@@ -7,7 +7,7 @@ st.markdown("""
 <style>
     .block-container { padding-top: 3.5rem; }
 
-    /* Cards de Métricas com Alto Contraste */
+    /* Cards de Métricas com Alto Contraste (Modo Claro e Escuro) */
     div[data-testid="stMetric"] {
         background-color: #F8FAFC;
         border: 1px solid #CBD5E1;
@@ -15,55 +15,61 @@ st.markdown("""
         border-radius: 10px;
         padding: 18px 22px;
         min-height: 145px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.18);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.10);
     }
-    /* Título superior do card */
     div[data-testid="stMetric"] label,
     div[data-testid="stMetricLabel"] p {
         font-size: 1.05rem !important;
         font-weight: 700 !important;
         color: #1E293B !important;
     }
-    /* Valor principal do card (escuro para leitura nítida) */
     div[data-testid="stMetricValue"],
     div[data-testid="stMetricValue"] > div {
         font-size: 2.25rem !important;
         font-weight: 800 !important;
         color: #0F172A !important;
     }
-    /* Legendas explicativas abaixo dos cards */
+
+    /* Legendas explicativas adaptáveis ao tema (Claro e Escuro) */
     div[data-testid="stCaptionContainer"],
     div[data-testid="stCaptionContainer"] p {
         font-size: 0.95rem !important;
         font-weight: 500 !important;
-        color: #E2E8F0 !important;
+        color: var(--text-color) !important;
+        opacity: 0.85 !important;
         line-height: 1.4 !important;
     }
 
-    /* Menu de Navegação Superior Moderno (Pills TravelMate) */
+    /* Menu de Navegação Superior adaptável ao tema (Claro e Escuro) */
     header[data-testid="stHeader"] {
-        background: rgba(14, 17, 23, 0.85);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(45, 125, 99, 0.35);
+        background-color: var(--background-color) !important;
+        border-bottom: 1px solid rgba(45, 125, 99, 0.35) !important;
     }
     a[data-testid="stTopNavLink"] {
         border-radius: 999px !important;
         padding: 6px 16px !important;
         margin: 0 4px !important;
-        font-weight: 500 !important;
+        font-weight: 600 !important;
+        color: var(--text-color) !important;
         border: 1px solid transparent !important;
         transition: all 0.2s ease-in-out !important;
     }
+    a[data-testid="stTopNavLink"] span,
+    a[data-testid="stTopNavLink"] p {
+        color: var(--text-color) !important;
+    }
     a[data-testid="stTopNavLink"]:hover {
-        background-color: rgba(45, 125, 99, 0.20) !important;
-        border-color: rgba(45, 125, 99, 0.6) !important;
+        background-color: rgba(45, 125, 99, 0.15) !important;
+        border-color: rgba(45, 125, 99, 0.5) !important;
         transform: translateY(-1px);
     }
-    a[data-testid="stTopNavLink"][aria-current="page"] {
+    a[data-testid="stTopNavLink"][aria-current="page"],
+    a[data-testid="stTopNavLink"][aria-current="page"] span,
+    a[data-testid="stTopNavLink"][aria-current="page"] p {
         background-color: #2D7D63 !important;
         color: #FFFFFF !important;
-        font-weight: 600 !important;
-        box-shadow: 0 2px 8px rgba(45, 125, 99, 0.45) !important;
+        font-weight: 700 !important;
+        box-shadow: 0 2px 8px rgba(45, 125, 99, 0.35) !important;
     }
 </style>
 """, unsafe_allow_html=True)

@@ -40,6 +40,52 @@ st.markdown("""
         line-height: 1.4 !important;
     }
 
+    /* Abas Internas Modernas (Estilo Segmented Control / Cápsula TravelMate) */
+    div[data-testid="stTabs"] div[role="tablist"] {
+        background-color: rgba(45, 125, 99, 0.08) !important;
+        border: 1px solid rgba(45, 125, 99, 0.25) !important;
+        border-radius: 14px !important;
+        padding: 6px !important;
+        gap: 6px !important;
+        width: fit-content !important;
+        margin-bottom: 1rem !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"] {
+        max-width: none !important;
+        width: auto !important;
+        padding: 8px 18px !important;
+        border-radius: 10px !important;
+        border: none !important;
+        background-color: transparent !important;
+        white-space: nowrap !important;
+        transition: all 0.2s ease-in-out !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"] p {
+        max-width: none !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        white-space: nowrap !important;
+        font-size: 0.98rem !important;
+        font-weight: 600 !important;
+        color: var(--text-color) !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"]:hover {
+        background-color: rgba(45, 125, 99, 0.16) !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+        background-color: #2D7D63 !important;
+        box-shadow: 0 2px 8px rgba(45, 125, 99, 0.35) !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p {
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+    }
+    /* Oculta a linha inferior padrão antiga das abas */
+    div[data-testid="stTabs"] div[data-baseweb="tab-highlight"],
+    div[data-testid="stTabs"] div[data-baseweb="tab-border"] {
+        display: none !important;
+    }
+
     /* Menu de Navegação Superior adaptável ao tema (Claro e Escuro) */
     header[data-testid="stHeader"] {
         background-color: var(--background-color) !important;

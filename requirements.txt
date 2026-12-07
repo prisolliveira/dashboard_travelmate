@@ -1,9 +1,11 @@
-google-api-python-client==2.149.0
+# --- Dashboard ---
+streamlit
+plotly
 pandas==2.2.3
 openpyxl==3.1.5
+
+# --- Coleta de dados ---
+google-api-python-client==2.149.0
 instaloader==4.16
 pytrends==4.9.2
 python-dotenv==1.0.1
-
-streamlit
-plotly
